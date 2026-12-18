@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Icon from '../../components/Icon.astro';
+import { getWorkshops, getNextWorkshop } from '../../lib/events';
+import { inline, shortDate, site } from '../../lib/content';
+
+const workshops = await getWorkshops();
+const next = await getNextWorkshop();
+---
+
+<Base
+  title="Workshops"
+  description="The meetings of the work group Visual Computing in Biology and Medicine since 2003."
+>
+  <div class="container">
+    <PageHead title="Workshops">
+      <p class="lead" set:html={inline(site.intros.workshops)} />
+    </PageHead>
+
+    <ol class="event-list">
+      {workshops.map((w) => (
+        <li class:list={{ upcoming: w === next, cancelled: w.data.cancelled }}>
+          <a href={`/workshops/${w.id}/`} class="event-date">
+            <span class="year">{w.year}</span>
+            <span>{shortDate(w.data.date, w.data.end)}</span>
+          </a>
+          <div class="event-body">
+            <h2>
+              <a href={`/workshops/${w.id}/`}>{w.title}</a>
+              {w === next && <span class="tag tag-accent">Upcoming</span>}
+              {w.data.cancelled && <span class="tag">Cancelled</span>}
+            </h2>
+            {w.data.location && (
+              <p>
+                <Icon name="mdi:map-marker-outline" /> <span set:html={inline(w.data.location)} />
+              </p>
+            )}
+            {w.data.organizers && (
+              <p class="muted">
+                <Icon name="mdi:account-group-outline" /> <span set:html={inline(w.data.organizers)} />
+              </p>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Base>

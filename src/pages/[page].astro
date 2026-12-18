@@ -1,0 +1,23 @@
+---
+// The other pages: content/pages/NAME.md is published at /NAME/ (about.md has its own page, about.astro).
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages', (p) => p.id !== 'about');
+  return pages.map((page) => ({ params: { page: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: CollectionEntry<'pages'> };
+const { Content } = await render(page);
+---
+
+<Base title={page.data.title} description={page.data.description} lang={page.data.lang}>
+  <div class="container">
+    <PageHead title={page.data.title} />
+    <article class="prose">
+      <Content />
+    </article>
+  </div>
+</Base>

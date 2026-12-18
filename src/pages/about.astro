@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { committee, getImage, inline } from '../lib/content';
+
+const page = await getEntry('pages', 'about');
+if (!page) throw new Error('content/pages/about.md is missing');
+const { Content } = await render(page);
+// shown as "name(at)domain" so that the addresses are not harvested as easily
+const obfuscate = (email: string) => email.replace('@', '(at)');
+const speakers = committee.members.filter((m) => m.contact);
+---
+
+<Base title={page.data.title} description={page.data.description}>
+  <div class="container">
+    <PageHead title={page.data.title} />
+    <div class="prose">
+      <Content />
+    </div>
+
+    <section aria-labelledby="contact" class="contact">
+      <h2 id="contact" class="section-title">
+        Contact
+      </h2>
+      <p>The work group responds to all relevant requests via its elected speakers.</p>
+      <ul class="contact-grid">
+        {speakers.map((p) => (
+          <li class="card contact-card">
+            {p.photo && <Image src={getImage(p.photo)} alt="" width={240} />}
+            <div>
+              <h3>
+                {p.title} {p.name}
+              </h3>
+              <p class="role">{p.role}</p>
+              <address set:html={p.contact!.address.map(inline).join('<br>')} />
+              <p>
+                <Icon name="mdi:email-outline" /> {obfuscate(p.contact!.email)}
+                {p.contact!.phone && (
+                  <>
+                    <br />
+                    <Icon name="mdi:phone-outline" /> {p.contact!.phone}
+                  </>
+                )}
+              </p>
+              {p.contact!.functions && <p class="small muted">{p.contact!.functions.join(' · ')}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>

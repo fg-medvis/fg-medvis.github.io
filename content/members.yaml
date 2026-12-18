@@ -1,0 +1,8 @@
+# Number of work group members (GI groups GDV and/or ILW, without GI office staff), shown on the People page.
+# Update both values from the GI member exports.
+count: 110
+asOf: December 2026
+
+# Shown under "In memoriam" on the People page.
+remembrance:
+  - Prof. Dr. Dirk Bartz, ICCAS, Leipzig University († 28 March 2010)

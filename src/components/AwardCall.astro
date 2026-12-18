@@ -1,0 +1,73 @@
+---
+// The call for submissions (content/awards/index.md), shown at the top of the award page: the full call while it is
+// open, otherwise a short note on the next call with the documents of the last one.
+import Icon from './Icon.astro';
+import Jury from './Jury.astro';
+import { formatDate, fileUrl, inline } from '../lib/content';
+import { getAwardInfo } from '../lib/events';
+
+const { data, open } = await getAwardInfo();
+const { call, nextCall } = data;
+---
+
+{open ? (
+  <section class="call open" id="call" aria-labelledby="call-title">
+    <div class="call-head">
+      <h2 id="call-title">Call for submissions {call.year}</h2>
+      <span class="tag tag-accent">Open until {formatDate(call.deadline)}</span>
+    </div>
+    <div class="call-grid">
+      <div>
+        <h3>Important dates</h3>
+        <dl class="dates">
+          <dt>Submission deadline</dt>
+          <dd>{formatDate(call.deadline)}</dd>
+          <dt>Notification</dt>
+          <dd>{formatDate(call.notification)}</dd>
+          <dt>Award ceremony</dt>
+          <dd set:html={inline(call.ceremony)} />
+        </dl>
+      </div>
+      <div>
+        <h3>Documents</h3>
+        <ul class="files">
+          {call.documents.map((d) => (
+            <li>
+              <a href={fileUrl(d.pdf)}>
+                <Icon name="mdi:file-pdf-box" /> {d.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        {call.documentsUpdated && <p class="small muted">Last modified {formatDate(call.documentsUpdated)}</p>}
+      </div>
+      <div>
+        <h3>Endowment</h3>
+        <p set:html={inline(call.endowment)} />
+      </div>
+    </div>
+    <h3 class="call-jury">Jury</h3>
+    <Jury members={call.jury} />
+  </section>
+) : (
+  <section class="call closed" id="call" aria-labelledby="call-title">
+    <Icon name="mdi:calendar-clock-outline" />
+    <div>
+      <h2 id="call-title">{nextCall ? `Next call for submissions: ${nextCall}` : 'Call for submissions'}</h2>
+      <p>
+        The {call.year} call is closed.{' '}
+        {nextCall ? `The next call will be published here in ${nextCall}.` : 'The next call will be announced here.'}{' '}
+        For orientation, these are the documents of the {call.year} call:
+      </p>
+      <ul class="files inline">
+        {call.documents.map((d) => (
+          <li>
+            <a href={fileUrl(d.pdf)}>
+              <Icon name="mdi:file-pdf-box" /> {d.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

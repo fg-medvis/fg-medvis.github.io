@@ -1,0 +1,34 @@
+// Run with Terminal → Run Task… (Ctrl+Shift+B starts the live preview).
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Preview site (live)",
+      "detail": "npm start: rebuilds on every change and opens the site in the browser",
+      "type": "npm",
+      "script": "start",
+      "isBackground": true,
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": {
+        "owner": "astro",
+        "pattern": { "regexp": "^\\s*(error|Error)\\b.*$" },
+        "background": { "activesBegin": ".", "beginsPattern": "astro\\s+v\\d", "endsPattern": "Local\\s+http" }
+      }
+    },
+    {
+      "label": "Build site",
+      "detail": "npm run build: the production site in dist/, as published",
+      "type": "npm",
+      "script": "build",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Format files",
+      "detail": "npm run format: Prettier over the whole project",
+      "type": "npm",
+      "script": "format",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+---
+// Inline SVG icon from the iconify "mdi" set (https://icon-sets.iconify.design/mdi/), e.g. <Icon name="mdi:calendar" />
+import mdi from '@iconify-json/mdi/icons.json';
+
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const [prefix, id] = name.split(':');
+const icon = prefix === 'mdi' ? (mdi.icons as Record<string, { body: string }>)[id] : undefined;
+if (!icon) throw new Error(`Unknown icon: ${name}`);
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="1em"
+  height="1em"
+  aria-hidden="true"
+  focusable="false"
+  class:list={['icon', className]}
+  set:html={icon.body}
+/>

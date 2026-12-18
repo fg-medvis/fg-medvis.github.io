@@ -1,0 +1,59 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Facts from '../../components/Facts.astro';
+import PrevNext from '../../components/PrevNext.astro';
+import { getWorkshops, type Workshop } from '../../lib/events';
+import { formatDate, isPast, plain } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const all = await getWorkshops();
+  return all.map((workshop, i) => ({
+    params: { id: workshop.id },
+    props: { workshop, newer: all[i - 1], older: all[i + 1] },
+  }));
+}
+
+interface Props {
+  workshop: Workshop;
+  newer?: Workshop;
+  older?: Workshop;
+}
+
+const { workshop: w, newer, older } = Astro.props;
+const { Content } = await render(w);
+const when = formatDate(w.data.date, w.data.end);
+const empty = !w.body?.trim();
+const link = (x?: Workshop) =>
+  x && { href: `/workshops/${x.id}/`, label: `${x.title}${x.year === w.year ? ` (${formatDate(x.data.date)})` : ''}` };
+---
+
+<Base title={w.title} description={`${w.title}, ${when}${w.data.location ? `, ${plain(w.data.location)}` : ''}.`}>
+  <div class="container">
+    <PageHead title={w.title} kicker="Workshops" kickerHref="/workshops/">
+      {w.data.cancelled && <p class="notice">This meeting was cancelled.</p>}
+      <Facts
+        items={[
+          { icon: 'mdi:calendar-blank-outline', label: 'Date', value: when },
+          { icon: 'mdi:map-marker-outline', label: 'Location', value: w.data.location },
+          { icon: 'mdi:account-group-outline', label: 'Organizers', value: w.data.organizers },
+        ]}
+      />
+    </PageHead>
+
+    <article class="prose">
+      {empty ? (
+        <p class="muted">
+          {isPast(w.data.end ?? w.data.date)
+            ? 'No programme has been archived for this meeting.'
+            : 'The programme will be announced here.'}
+        </p>
+      ) : (
+        <Content />
+      )}
+    </article>
+
+    <PrevNext older={link(older)} newer={link(newer)} />
+  </div>
+</Base>

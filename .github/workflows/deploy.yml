@@ -1,0 +1,49 @@
+# Builds the Astro site and publishes it to the gh-pages branch
+# (GitHub Pages serves that branch; Settings > Pages > Source: "Deploy from a branch", gh-pages / root).
+name: Deploy site
+
+on:
+  push:
+    branches: [master]
+  # rebuild weekly, so that "next workshop" and the open/closed state of the award call follow the calendar
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Cache optimized images
+        uses: actions/cache@v6
+        with:
+          path: node_modules/.astro
+          key: astro-assets-${{ hashFiles('content/images/**') }}
+          restore-keys: astro-assets-
+
+      - name: Build
+        run: npm run build
+
+      - name: Deploy to gh-pages
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: dist
+          branch: gh-pages
+          single-commit: true

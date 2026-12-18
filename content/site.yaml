@@ -1,0 +1,55 @@
+# Site settings and the texts of the home page.
+# Text may contain Markdown links: [GI](https://gi.de)
+
+name: Visual Computing in Biology and Medicine
+short: MedVis
+description: >-
+  The work group Visual Computing in Biology and Medicine of the German Gesellschaft für Informatik (GI) brings
+  together researchers in medical and biological visualization, image analysis and computer-assisted therapy.
+
+# the site's mark (header and browser tab), in content/images/
+logo: site/logo.svg
+
+# shown in the footer
+links:
+  - { label: GI, url: 'https://gi.de' }
+  - { label: CURAC, url: 'https://www.curac.org/en/' }
+  - { label: medvis.org, url: 'https://medvis.org/' }
+
+home:
+  title: Visual Computing in Biology and Medicine
+  intro: >-
+    A work group of the [Gesellschaft für Informatik e.V. (GI)](https://gi.de), associated with the
+    [Deutsche Gesellschaft für Computer- und Roboterassistierte Chirurgie e.V. (CURAC)](https://www.curac.org/en/).
+    Since 2003, we bring together computer scientists, engineers, natural scientists and medical experts working on
+    image analysis, visualization and interaction in biology and medicine.
+  # optional picture behind the banner, in content/images/ (wide, at least 2400 pixels; shown faintly, in the colours of the banner)
+  # image: site/hero.jpg
+
+  # the three blocks below the introduction; the next workshop and the award call are added automatically
+  blocks:
+    - title: Work group
+      text: >-
+        With more than 20 years of experience, the group promotes emerging techniques and contributes to a vivid
+        exchange of research results and ideas.
+      link: { label: Mission and membership, url: /about/ }
+    - title: Workshops
+      text: >-
+        Annual meetings foster the exchange about image analysis, visualization and interaction in image-based
+        diagnosis and therapy, computer-assisted therapy planning, and related software tools.
+      link: { label: All workshops, url: /workshops/ }
+    - title: Karl-Heinz Höhne Award
+      text: >-
+        Every two years, a jury of academic and industry experts awards excellent contributions of junior
+        researchers in medical and biological visualization.
+      link: { label: The award, url: /award/ }
+
+# introductions of the list pages
+intros:
+  workshops: >-
+    Since 2003, the work group meets once or twice a year. Members and invited guests present and discuss current
+    research in visual computing for biology and medicine. Many meetings are co-located with conferences such as
+    CURAC, BVM, and the Eurographics Symposium on Visual Computing for Biology and Medicine (VCBM).
+  people: >-
+    The work group is headed by an elected committee. We thank all current and former members for their
+    contributions.

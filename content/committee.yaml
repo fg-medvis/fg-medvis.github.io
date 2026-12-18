@@ -1,0 +1,124 @@
+# The elected committee of the work group (People page). The speakers' contact details are shown on the About page.
+# photo: a file in content/images/ (square, at least 400 × 400 pixels)
+
+term: 2024–2027
+
+members:
+  - name: Stefan Bruckner
+    title: Prof. Dr.
+    role: Speaker
+    affiliation: University of Rostock, Institute for Visual and Analytic Computing
+    url: https://vca.informatik.uni-rostock.de/en/about.html
+    photo: committee/medvis-bruckner.png
+    contact:
+      address:
+        - University of Rostock
+        - Institute for Visual and Analytic Computing
+        - '[Chair of Visual Analytics](https://vca.informatik.uni-rostock.de/)'
+        - 18051 Rostock, Germany
+      email: stefan.bruckner@uni-rostock.de
+      phone: +49 381 498 7490
+      functions: [Speaker, Co-organizer of the workshops, Head of the award jury, Public outreach]
+
+  - name: Monique Meuschke
+    title: PD Dr.-Ing.
+    role: Vice speaker
+    affiliation: Otto von Guericke University Magdeburg, Department of Simulation and Graphics
+    url: https://www.vismd.de/user/meuschke/
+    photo: committee/medvis-meuschke.png
+    contact:
+      address:
+        - Otto von Guericke University Magdeburg
+        - Institute of Simulation and Graphics
+        - '[Chair of Visualization](https://www.vismd.de/)'
+        - Universitätsplatz 2
+        - 39106 Magdeburg, Germany
+      email: meuschke@isg.cs.uni-magdeburg.de
+      phone: +49 391 67 51431
+      functions: [Vice speaker, Co-organizer of the workshops, Head of the award jury]
+
+  - name: Katja Bühler
+    title: Dr.
+    affiliation: VRVis Vienna, Biomedical Image Informatics Group
+    url: https://www.vrvis.at/en/members/katja-buehler/
+    photo: committee/medvis-buehler.png
+
+  - name: Teodora Chitiboi
+    title: Dr.
+    affiliation: Siemens Healthineers
+    photo: committee/medvis-chitiboi.png
+
+  - name: Sandy Engelhardt
+    title: Jun.-Prof. Dr.
+    affiliation: Heidelberg University Hospital, Department of Cardiovascular Medicine
+    url: https://www.klinikum.uni-heidelberg.de/personen/jun-prof-dr-sandy-engelhardt-7654
+    photo: committee/medvis-engelhardt.png
+
+  - name: Anja Hennemuth
+    title: Prof. Dr.-Ing.
+    affiliation: Charité Berlin, Institute of Computer-assisted Cardiovascular Medicine
+    url: https://icm.charite.de/en/
+    photo: committee/medvis-hennemuth.png
+
+  - name: Kai Lawonn
+    title: Prof. Dr.-Ing. habil.
+    affiliation: University of Leipzig, Computer Vision Group
+    url: https://home.uni-leipzig.de/computervision/
+    photo: committee/medvis-lawonn.png
+
+  - name: Lars Linsen
+    title: Prof. Dr.-Ing.
+    affiliation: University of Münster, Visualization and Graphics (VISIX)
+    url: https://www.uni-muenster.de/VISIX/linsen.shtml
+    photo: committee/medvis-linsen.png
+
+  - name: Steffen Oeltze-Jafra
+    title: Prof. Dr.-Ing.
+    affiliation: Hannover Medical School, Peter L. Reichertz Institute for Medical Informatics
+    url: https://plri.de/en/team/steffen-oeltze-jafra
+    photo: committee/medvis-oeltzejafra.png
+
+  - name: Christoph Palm
+    title: Prof. Dr.
+    affiliation: OTH Regensburg, Regensburg Medical Image Computing (ReMIC)
+    url: https://re-mic.de/en/head/
+    photo: committee/medvis-palm.png
+
+  - name: Bernhard Preim
+    title: Prof. Dr.
+    affiliation: Otto von Guericke University Magdeburg, Department of Simulation and Graphics
+    url: https://isgwww.cs.uni-magdeburg.de/~bernhard/index.html.en
+    photo: committee/medvis-preim.png
+
+  - name: Renata Raidou
+    title: Dr.
+    affiliation: TU Wien, Institute of Visual Computing and Human-Centered Technology
+    url: https://www.cg.tuwien.ac.at/staff/RenataRaidou.html
+    photo: committee/medvis-raidou.png
+
+  - name: Timo Ropinski
+    title: Prof. Dr.
+    affiliation: Ulm University, Visual Computing Group
+    url: https://viscom.uni-ulm.de
+    photo: committee/medvis-ropinski.png
+
+  - name: Thomas Schultz
+    title: Prof. Dr.
+    affiliation: University of Bonn, Visualization and Medical Image Analysis
+    url: https://cg.cs.uni-bonn.de/en/people/prof-dr-thomas-schultz/
+    photo: committee/medvis-schultz.png
+
+  - name: Lars Walczak
+    title: Dr.
+    affiliation: Charité Berlin, Institute of Computer-assisted Cardiovascular Medicine
+    url: https://icm.charite.de/metas/person/person/address_detail/dr_rer_nat_lars_walczak
+    photo: committee/medvis-walczak.png
+
+# former speakers and vice speakers, most recent first
+former:
+  - Prof. Dr. Timo Ropinski (speaker, 2018–2024)
+  - Prof. Dr.-Ing. Anja Hennemuth (vice speaker, 2018–2024)
+  - Prof. Dr. Dorit Merhof (speaker, 2012–2018)
+  - Dr. Felix Ritter (vice speaker, 2012–2018)
+  - Prof. Dr. Bernhard Preim (founding member and speaker, 2004–2012)
+  - Prof. Dr. Hans-Christian Hege (founding member and vice speaker, 2004–2012)

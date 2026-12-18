@@ -1,0 +1,151 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Facts from '../../components/Facts.astro';
+import Jury from '../../components/Jury.astro';
+import PrevNext from '../../components/PrevNext.astro';
+import Icon from '../../components/Icon.astro';
+import { getAwards, getAwardInfo, type Award } from '../../lib/events';
+import { fileUrl, formatDate, getImage, ordinal } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const all = await getAwards();
+  return all.map((award, i) => ({
+    params: { year: String(award.year) },
+    props: { award, newer: all[i - 1], older: all[i + 1] },
+  }));
+}
+
+interface Props {
+  award: Award;
+  newer?: Award;
+  older?: Award;
+}
+
+const { award: a, newer, older } = Astro.props;
+const { Content } = await render(a);
+const { sponsor } = (await getAwardInfo()).data;
+const link = (x?: Award) => x && { href: `/award/${x.year}/`, label: String(x.year) };
+const cover = a.data.cover ? getImage(a.data.cover) : undefined;
+const winnerPhotos = a.data.winners.some((w) => w.photo);
+const winnerImages = a.data.winners.some((w) => w.image);
+const hasPhotos = winnerPhotos || a.data.photos;
+const initials = (name: string) =>
+  name
+    .split(/[\s-]+/)
+    .map((part) => part[0])
+    .filter((c) => c === c.toUpperCase())
+    .slice(0, 2)
+    .join('');
+---
+
+<Base title={a.title} description={`${a.title}: ${a.data.winners.map((w) => w.name).join(', ')}.`} image={cover}>
+  <div class="container">
+    <PageHead title={a.title} kicker="Award" kickerHref="/award/">
+      <Facts
+        items={[
+          { icon: 'mdi:calendar-blank-outline', label: 'Date', value: formatDate(a.data.date) },
+          { icon: 'mdi:map-marker-outline', label: 'Location', value: a.data.location },
+          {
+            icon: 'mdi:trophy-outline',
+            label: 'Sponsored by',
+            value: `Sponsored by [${sponsor.name}](${sponsor.url})`,
+          },
+        ]}
+      />
+    </PageHead>
+
+    <div class:list={['award-lead', { 'has-cover': cover }]}>
+      <div class="prose" lang={a.data.lang}>
+        <Content />
+      </div>
+      {cover && (
+        <figure>
+          <Image src={cover} alt={`The award winners ${a.year}`} width={720} loading="eager" />
+          {a.data.coverCredit && <figcaption class="credit">Photo: {a.data.coverCredit}</figcaption>}
+        </figure>
+      )}
+    </div>
+
+    <h2 class="section-title">Award winners</h2>
+    <ol class:list={['laureates', { 'with-photos': winnerPhotos, 'with-images': winnerImages }]}>
+      {a.data.winners.map((w) => (
+        <li class={`laureate place-${w.place}`}>
+          {w.photo ? (
+            <Image
+              class="laureate-photo"
+              src={getImage(w.photo)}
+              alt={`Award ceremony, ${ordinal(w.place)} prize: ${w.name}`}
+              width={400}
+            />
+          ) : (
+            winnerPhotos && (
+              <span class="laureate-photo" aria-hidden="true">
+                {initials(w.name)}
+              </span>
+            )
+          )}
+          <div class="laureate-text">
+            <p class="prize">
+              <span class="medal">{w.place}</span> {ordinal(w.place)} prize
+            </p>
+            <h3>{w.name}</h3>
+            {w.affiliation && <p class="muted">{w.affiliation}</p>}
+            <ul class="works">
+              {w.works.map((work) => {
+                const href = work.pdf ? fileUrl(work.pdf) : work.url;
+                return (
+                  <li>
+                    <Icon name={work.pdf ? 'mdi:file-pdf-box' : 'mdi:file-document-outline'} />
+                    {href ? <a href={href}>{work.title}</a> : <span>{work.title}</span>}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+          {w.image && (
+            <div class="laureate-work">
+              <Image src={getImage(w.image)} alt={`From the work of ${w.name}`} width={480} />
+            </div>
+          )}
+        </li>
+      ))}
+    </ol>
+
+    {a.data.photos && (
+      <div class="photo-row">
+        {a.data.photos.map((p) => (
+          <figure>
+            <Image src={getImage(p.image)} alt={p.caption ?? `Award ceremony ${a.year}`} width={440} />
+            {p.caption && <figcaption>{p.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    )}
+    {hasPhotos && a.data.photoCredit && <p class="credit">Photos: {a.data.photoCredit}</p>}
+
+    {a.data.jury && (
+      <section>
+        <h2 class="section-title">The jury</h2>
+        <Jury members={a.data.jury} />
+      </section>
+    )}
+
+    <aside class="thanks">
+      <p>
+        We thank the jury and all organizers for their thorough preparations, and our sponsor,{' '}
+        <a href={sponsor.url}>{sponsor.name}</a>, for endowing the prizes. Finally, we thank all researchers for their
+        contributions this year!
+      </p>
+      {a.data.pressRelease && (
+        <a class="file" href={fileUrl(a.data.pressRelease)}>
+          <Icon name="mdi:file-pdf-box" /> Press release (German)
+        </a>
+      )}
+    </aside>
+
+    <PrevNext older={link(older)} newer={link(newer)} />
+  </div>
+</Base>

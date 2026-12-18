@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import AwardCall from '../../components/AwardCall.astro';
+import Icon from '../../components/Icon.astro';
+import { getAwards, getAwardInfo } from '../../lib/events';
+import { getImage, ordinal, plain } from '../../lib/content';
+
+const awards = await getAwards();
+const info = await getAwardInfo();
+const { Content } = await render(info);
+---
+
+<Base
+  title="Karl-Heinz Höhne Award"
+  description="The Karl-Heinz Höhne Award (MedVis Award) for junior researchers in visual computing in biology and medicine."
+>
+  <div class="container">
+    <PageHead title="Karl-Heinz Höhne Award" />
+    <div class="prose">
+      <Content />
+    </div>
+
+    <AwardCall />
+
+    <h2 class="section-title">Award winners</h2>
+    <ul class="card-grid">
+      {awards.map((a) => (
+        <li class="card">
+          <a href={`/award/${a.year}/`} class="card-link">
+            <div class="card-media">
+              {a.data.cover && <Image src={getImage(a.data.cover)} alt="" width={640} height={400} fit="cover" />}
+              <span class="badge">{a.year}</span>
+            </div>
+            <div class="card-body">
+              <h3>{a.title}</h3>
+              <p class="muted">
+                <Icon name="mdi:map-marker-outline" /> {plain(a.data.location)}
+              </p>
+              <ul class="winners-short">
+                {a.data.winners.map((w) => (
+                  <li>
+                    <span class={`place place-${w.place}`}>{ordinal(w.place)}</span> {w.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

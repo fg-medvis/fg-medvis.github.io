@@ -1,0 +1,26 @@
+{
+  "name": "fg-medvis.github.io",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "astro dev --open",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview --open",
+    "format": "prettier --write ."
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@iconify-json/mdi": "^1.2.3",
+    "astro": "^7.5.2",
+    "js-yaml": "^5.6.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2"
+  }
+}

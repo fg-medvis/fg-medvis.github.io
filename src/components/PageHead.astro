@@ -1,0 +1,23 @@
+---
+// The title area at the top of a page: an optional small label above the title, the title, and an optional lead text.
+interface Props {
+  title: string;
+  kicker?: string;
+  kickerHref?: string;
+}
+
+const { title, kicker, kickerHref } = Astro.props;
+---
+
+<header class="page-head">
+  {kicker &&
+    (kickerHref ? (
+      <a class="kicker" href={kickerHref}>
+        {kicker}
+      </a>
+    ) : (
+      <p class="kicker">{kicker}</p>
+    ))}
+  <h1>{title}</h1>
+  <slot />
+</header>

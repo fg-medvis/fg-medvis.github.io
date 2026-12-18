@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { formatDate, getImage, inline, ordinal, plain, site } from '../lib/content';
+import { getAwardInfo, getAwards, getNextWorkshop, getWorkshops } from '../lib/events';
+
+const { home } = site;
+const next = await getNextWorkshop();
+const lastWorkshop = (await getWorkshops()).find((w) => !w.data.cancelled);
+const workshop = next ?? lastWorkshop!;
+const award = await getAwardInfo();
+const latestAward = (await getAwards())[0];
+---
+
+<Base>
+  <section class="hero">
+    {home.image && <Image class="hero-image" src={getImage(home.image)} alt="" width={2400} loading="eager" />}
+    {home.imageCredit && <p class="hero-credit">Image: {home.imageCredit}</p>}
+    <div class="container hero-inner">
+      <h1>{home.title}</h1>
+      <p set:html={inline(home.intro)} />
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="highlights" aria-label="News">
+      <a class="card highlight" href={`/workshops/${workshop.id}/`}>
+        <p class="kicker">{next ? 'Next workshop' : 'Latest workshop'}</p>
+        <h2>{workshop.title}</h2>
+        <p>
+          <Icon name="mdi:calendar-blank-outline" /> {formatDate(workshop.data.date, workshop.data.end)}
+          {workshop.data.location && (
+            <>
+              <br />
+              <Icon name="mdi:map-marker-outline" /> {plain(workshop.data.location)}
+            </>
+          )}
+        </p>
+        <span class="more">
+          Programme <Icon name="mdi:arrow-right" />
+        </span>
+      </a>
+
+      {award.open ? (
+        <a class="card highlight accent" href="/award/#call">
+          <p class="kicker">Call for submissions</p>
+          <h2>Karl-Heinz Höhne Award {award.data.call.year}</h2>
+          <p>Junior researchers are invited to submit their work until {formatDate(award.data.call.deadline)}.</p>
+          <span class="more">
+            How to participate <Icon name="mdi:arrow-right" />
+          </span>
+        </a>
+      ) : (
+        <a class="card highlight" href={`/award/${latestAward.year}/`}>
+          <p class="kicker">Latest award winners</p>
+          <h2>{latestAward.title}</h2>
+          <ul class="winners-short">
+            {latestAward.data.winners.map((w) => (
+              <li>
+                <span class={`place place-${w.place}`}>{ordinal(w.place)}</span> {w.name}
+              </li>
+            ))}
+          </ul>
+          {award.data.nextCall && <p class="small muted">Next call for submissions: {award.data.nextCall}</p>}
+          <span class="more">
+            Winners and their work <Icon name="mdi:arrow-right" />
+          </span>
+        </a>
+      )}
+    </section>
+
+    <section class="blocks">
+      {home.blocks.map((b) => (
+        <div class="block">
+          <h2>{b.title}</h2>
+          <p set:html={inline(b.text)} />
+          <a class="more" href={b.link.url}>
+            {b.link.label} <Icon name="mdi:arrow-right" />
+          </a>
+        </div>
+      ))}
+    </section>
+  </div>
+</Base>

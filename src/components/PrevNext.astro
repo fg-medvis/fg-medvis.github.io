@@ -1,0 +1,26 @@
+---
+// Links to the previous (older) and next (newer) item at the bottom of a workshop or award page.
+import Icon from './Icon.astro';
+
+interface Props {
+  older?: { href: string; label: string };
+  newer?: { href: string; label: string };
+}
+
+const { older, newer } = Astro.props;
+---
+
+<nav class="prev-next" aria-label="More">
+  {older ? (
+    <a href={older.href} rel="prev">
+      <Icon name="mdi:arrow-left" /> {older.label}
+    </a>
+  ) : (
+    <span />
+  )}
+  {newer && (
+    <a href={newer.href} rel="next">
+      {newer.label} <Icon name="mdi:arrow-right" />
+    </a>
+  )}
+</nav>

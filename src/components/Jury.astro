@@ -1,0 +1,28 @@
+---
+// A jury list. Entries are written as "Name (Chair), Affiliation"; the name is shown in bold,
+// "(Chair)" as a tag and the affiliation below the name.
+interface Props {
+  members: string[];
+}
+
+const members = Astro.props.members.map((entry) => {
+  const comma = entry.indexOf(',');
+  const head = comma < 0 ? entry : entry.slice(0, comma);
+  const chair = /\(chair\)/i.test(head);
+  return {
+    name: head.replace(/\s*\(chair\)/i, '').trim(),
+    chair,
+    affiliation: comma < 0 ? undefined : entry.slice(comma + 1).trim(),
+  };
+});
+---
+
+<ul class="jury">
+  {members.map((m) => (
+    <li>
+      <strong>{m.name}</strong>
+      {m.chair && <span class="tag">Chair</span>}
+      {m.affiliation && <span class="affiliation">{m.affiliation}</span>}
+    </li>
+  ))}
+</ul>

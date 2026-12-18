@@ -1,0 +1,23 @@
+---
+// A row of key facts with icons, e.g. date, location and organizers of a workshop. Values may contain Markdown links.
+import Icon from './Icon.astro';
+import { inline } from '../lib/content';
+
+interface Props {
+  items: { icon: string; label: string; value?: string }[];
+}
+
+const items = Astro.props.items.filter((i) => i.value);
+---
+
+<dl class="facts">
+  {items.map((i) => (
+    <div>
+      <dt>
+        <Icon name={i.icon} />
+        <span class="visually-hidden">{i.label}</span>
+      </dt>
+      <dd set:html={inline(i.value!)} />
+    </div>
+  ))}
+</dl>

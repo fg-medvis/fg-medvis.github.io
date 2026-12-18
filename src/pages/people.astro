@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { committee, members, getImage, inline, site } from '../lib/content';
+---
+
+<Base title="People" description="Committee and members of the work group Visual Computing in Biology and Medicine.">
+  <div class="container">
+    <PageHead title="People">
+      <p class="lead" set:html={inline(site.intros.people)} />
+    </PageHead>
+
+    <section aria-labelledby="committee">
+      <h2 class="section-title" id="committee">
+        Committee <span class="muted">{committee.term}</span>
+      </h2>
+      <ul class="people-grid">
+        {committee.members.map((p) => (
+          <li class="person">
+            {p.photo && <Image src={getImage(p.photo)} alt="" width={360} />}
+            <div>
+              <h3>{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
+              {p.title && <p class="small muted">{p.title}</p>}
+              {p.role && <p class="role">{p.role}</p>}
+              <p class="small">{p.affiliation}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p>
+        <a href="/about/#contact" class="more">
+          Contact the speakers <Icon name="mdi:arrow-right" />
+        </a>
+      </p>
+    </section>
+
+    <section aria-labelledby="former">
+      <h2 class="section-title" id="former">
+        Former speakers
+      </h2>
+      <p>We thank the following committee members for their dedicated and active contributions:</p>
+      <ul class="plain">
+        {committee.former.map((f) => (
+          <li>{f}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="members">
+      <h2 class="section-title" id="members">
+        Members
+      </h2>
+      <p>
+        The work group currently has <strong>{members.count} members</strong> (as of {members.asOf}). Would you like to
+        join? See <a href="/about/#become-a-member">how to become a member</a>.
+      </p>
+    </section>
+
+    {members.remembrance && (
+      <section aria-labelledby="remembrance">
+        <h2 class="section-title" id="remembrance">
+          In memoriam
+        </h2>
+        <ul class="plain">
+          {members.remembrance.map((r) => (
+            <li>{r}</li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+</Base>
