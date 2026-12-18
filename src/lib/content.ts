@@ -28,6 +28,7 @@ export const site = readValidYaml(
     short: z.string(),
     description: z.string(),
     logo: image,
+    logoOnDark: image,
     links: z.array(link),
     home: z.strictObject({
       title: z.string(),

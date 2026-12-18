@@ -9,6 +9,8 @@ description: >-
 
 # the site's mark (header and browser tab), in content/images/
 logo: site/logo.svg
+# white version for dark mode (from gi.de)
+logoOnDark: site/logo-light.png
 
 # shown in the footer
 links:
