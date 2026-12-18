@@ -25,6 +25,7 @@ home:
     image analysis, visualization and interaction in biology and medicine.
   # optional picture behind the banner, in content/images/ (wide, at least 2400 pixels; shown faintly, in the colours of the banner)
   # image: site/hero.jpg
+  picture: site/collage.jpg
 
   # the three blocks below the introduction; the next workshop and the award call are added automatically
   blocks:

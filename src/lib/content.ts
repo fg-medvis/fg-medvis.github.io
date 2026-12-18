@@ -33,6 +33,7 @@ export const site = readValidYaml(
       title: z.string(),
       intro: text,
       image: image.optional(),
+      picture: image.optional(), // shown next to the text
       imageCredit: z.string().optional(),
       blocks: z.array(z.strictObject({ title: z.string(), text, link })),
     }),

@@ -17,9 +17,12 @@ const latestAward = (await getAwards())[0];
   <section class="hero">
     {home.image && <Image class="hero-image" src={getImage(home.image)} alt="" width={2400} loading="eager" />}
     {home.imageCredit && <p class="hero-credit">Image: {home.imageCredit}</p>}
-    <div class="container hero-inner">
-      <h1>{home.title}</h1>
-      <p set:html={inline(home.intro)} />
+    <div class:list={['container hero-inner', { 'has-picture': home.picture }]}>
+      <div>
+        <h1>{home.title}</h1>
+        <p set:html={inline(home.intro)} />
+      </div>
+      {home.picture && <Image class="hero-picture" src={getImage(home.picture)} alt="" width={860} loading="eager" />}
     </div>
   </section>
 
